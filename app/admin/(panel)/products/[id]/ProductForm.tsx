@@ -24,6 +24,11 @@ export default function ProductForm({ product, categories, materials, recipe, ca
       </div>
       <label>Description (a blank line starts a new paragraph; the last paragraph is shown as the name’s story)</label>
       <textarea name="description" defaultValue={product?.description} style={{ minHeight: 140 }} />
+      <div className="fieldset-title" style={{ marginTop: 18 }}>Albanian version (optional; the shop falls back to English)</div>
+      <label>Subtitle (shqip)</label>
+      <input name="subtitle_sq" defaultValue={product?.subtitle_sq ?? ''} maxLength={80} />
+      <label>Description (shqip)</label>
+      <textarea name="description_sq" defaultValue={product?.description_sq ?? ''} style={{ minHeight: 120 }} />
       <div className="row">
         <div>
           <label>Category</label>

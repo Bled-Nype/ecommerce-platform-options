@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useCart } from './CartProvider';
+import { useLang } from './I18n';
 
 export default function AddToCart(props: {
   id: string;
@@ -12,12 +13,13 @@ export default function AddToCart(props: {
   small?: boolean;
 }) {
   const { add } = useCart();
+  const { t } = useLang();
   const [added, setAdded] = useState(false);
   const cls = `btn ${props.small ? 'sm' : ''}`;
   if (!props.available)
     return (
       <button className={cls} disabled>
-        Sold out
+        {t('Sold out')}
       </button>
     );
   return (
@@ -29,7 +31,7 @@ export default function AddToCart(props: {
         setTimeout(() => setAdded(false), 1400);
       }}
     >
-      {added ? 'Added ✓' : 'Add to cart'}
+      {added ? t('Added ✓') : t('Add to cart')}
     </button>
   );
 }

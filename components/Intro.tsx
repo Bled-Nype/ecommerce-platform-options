@@ -1,4 +1,5 @@
 'use client';
+import { T } from './I18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const KEY = 'qelq-intro-seen';
@@ -67,7 +68,7 @@ export default function Intro() {
         onEnded={finish}
         onError={finish}
       />
-      <button className="skip" onClick={finish}>Skip</button>
+      <button className="skip" onClick={finish}><T>Skip</T></button>
     </div>
   );
 }

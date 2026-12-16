@@ -31,7 +31,9 @@ export type Product = {
   id: string;
   name: string;
   subtitle: string;
+  subtitle_sq?: string | null;
   description: string;
+  description_sq?: string | null;
   category: string;
   price_cents: number;
   sale_price_cents: number | null;
