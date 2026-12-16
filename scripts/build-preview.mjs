@@ -22,18 +22,18 @@ for (const p of ['app/admin', 'app/(shop)/order']) rmSync(join(work, p), { recur
 
 // Demo products come from the same seed file the real shop uses.
 const seed = readFileSync(join(root, 'supabase/seed.sql'), 'utf8');
-const re = /\('((?:[^']|'')*)',\s*'((?:[^']|'')*)',\s*E'((?:[^']|'')*)',\s*'([^']*)',\s*(\d+),\s*'([^']*)',\s*(array\[[^\]]*\]|'\{\}'),\s*(null|'[^']*'),\s*(\d+)\)/g;
+const re = /\('((?:[^']|'')*)',\s*'((?:[^']|'')*)',\s*'((?:[^']|'')*)',\s*E'((?:[^']|'')*)',\s*E'((?:[^']|'')*)',\s*'([^']*)',\s*(\d+),\s*'([^']*)',\s*(array\[[^\]]*\]|'\{\}'),\s*(null|'[^']*'),\s*(\d+)\)/g;
 const un = (s) => s.replace(/''/g, "'");
 const products = [];
 for (const m of seed.matchAll(re)) {
   const name = un(m[1]);
   products.push({
     id: name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''),
-    name, subtitle: un(m[2]), description: un(m[3]).replace(/\\n/g, '\n'), category: m[4],
-    price_cents: Number(m[5]), sale_price_cents: null, image_url: m[6],
-    gallery: [...m[7].matchAll(/'([^']*)'/g)].map((g) => g[1]).filter((g) => g !== '{}'),
-    video_url: m[8] === 'null' ? null : m[8].slice(1, -1),
-    stock: null, in_stock: true, active: true, sort_order: Number(m[9]), created_at: '2026-01-01T00:00:00Z', max_qty: null,
+    name, subtitle: un(m[2]), subtitle_sq: un(m[3]), description: un(m[4]).replace(/\\n/g, '\n'), description_sq: un(m[5]).replace(/\\n/g, '\n'),
+    category: m[6], price_cents: Number(m[7]), sale_price_cents: null, image_url: m[8],
+    gallery: [...m[9].matchAll(/'([^']*)'/g)].map((g) => g[1]).filter((g) => g !== '{}'),
+    video_url: m[10] === 'null' ? null : m[10].slice(1, -1),
+    stock: null, in_stock: true, active: true, sort_order: Number(m[11]), created_at: '2026-01-01T00:00:00Z', max_qty: null,
   });
 }
 if (products.length < 7) throw new Error(`Expected 7 products in seed.sql, parsed ${products.length}`);
