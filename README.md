@@ -3,13 +3,14 @@
 Next.js 15 + Supabase + Resend, hosted on Vercel. Customers pay cash on delivery or pickup. Delivery: Kosovo, Albania, Montenegro, North Macedonia (flat €10, pickup free).
 
 ## What is in it
+- **Languages**: the shop switches between English and Albanian (SQ/EN in the header). Interface text lives in `lib/sq.ts`; each product has optional Albanian subtitle/description fields in admin.
 - **Shop**: intro video on first visit, banner video, product pages, cart, checkout, order confirmation.
 - **Checkout protection**: real phone validation with a worldwide country-code list (numbers stored as +E.164), fake-number and fake-email rejection (disposable domains, typos like `gmial.com`, mail-server check), honeypot, minimum fill time, max 3 orders per phone/email per 30 min. Prices are always re-read from the database.
 - **Emails**: the customer gets a thank-you with the purchase, total and address (reply goes to you). You get a new-order email, and a "time to buy more" email when a material runs low.
 - **Admin** (`/admin`, only `ADMIN_EMAIL` can enter):
   - Orders: status, cash collected, source filter, search.
   - Products: add/edit, photos, video, price, sale price, bulk price change, switch off.
-  - **Stock**: materials (e.g. "Clear block", "Ruby block"), a recipe per product (e.g. Lychnidos = 10 clear + 1 ruby), "I bought more" / "I counted", low-stock alerts, movement log.
+  - **Stock**: materials (e.g. "Clear block", "Ruby block"), a recipe per product (e.g. Theranda = 10 clear + 1 ruby), "I bought more" / "I counted", low-stock alerts, movement log.
   - **+ Sale**: record manual sales from Instagram, WhatsApp, etc. (custom items allowed). Tick "Record anyway" to sell while short; the dashboard then shows how many blocks to buy.
 - **Stock links to the shop**: a piece's availability = how many full recipes your blocks cover. At 0 it shows Sold out automatically; cancelling an order puts the blocks back.
 

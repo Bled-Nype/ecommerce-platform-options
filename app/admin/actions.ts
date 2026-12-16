@@ -69,6 +69,8 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
     name,
     subtitle: String(formData.get('subtitle') ?? '').trim(),
     description: String(formData.get('description') ?? '').trim(),
+    subtitle_sq: String(formData.get('subtitle_sq') ?? '').trim(),
+    description_sq: String(formData.get('description_sq') ?? '').trim(),
     category: String(formData.get('category') ?? '').trim(),
     price_cents: price,
     sale_price_cents: sale,

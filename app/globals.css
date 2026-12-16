@@ -237,3 +237,10 @@ details.more[open] summary { border-color: var(--amber); color: var(--amber); }
 details.more .panel { margin-top: 10px; padding: 14px; border: 1px solid var(--line2); border-radius: 4px; background: #0e0e0c; min-width: 280px; display: grid; gap: 14px; }
 .mini { display: grid; gap: 6px; }
 .mini input { padding: 9px 11px; }
+
+/* Language switch */
+.langsw { display: inline-flex; border: 1px solid var(--line, #2a2a2a); border-radius: 999px; overflow: hidden; }
+.langsw button { background: transparent; border: 0; color: var(--muted, #999); font: inherit; font-size: 12px; letter-spacing: .12em; padding: 6px 11px; cursor: pointer; }
+.langsw button.on { background: var(--amber, #e9a84c); color: #111; }
+.places li:has(span) { flex-direction: column; align-items: flex-start; gap: 6px; }
+.places li span { text-transform: none; letter-spacing: 0; font-size: 14.5px; line-height: 1.5; }

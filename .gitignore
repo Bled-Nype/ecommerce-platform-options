@@ -5,3 +5,4 @@ node_modules
 next-env.d.ts
 preview-out
 .preview-build
+tsconfig.tsbuildinfo

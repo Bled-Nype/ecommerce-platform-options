@@ -4,6 +4,7 @@ import { adminClient } from '@/lib/supabase/admin';
 import ClearCart from '@/components/ClearCart';
 import { money, STATUS_LABELS, type Order, type OrderItem } from '@/lib/format';
 import { countryByCode } from '@/lib/validate';
+import { T } from '@/components/I18n';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Order received', robots: { index: false } };
@@ -22,10 +23,10 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="wrap page" style={{ maxWidth: 760 }}>
       <ClearCart />
-      <span className="eyebrow">Order #{o.number}</span>
-      <h1 style={{ marginTop: 12 }}>Thank you, {o.customer_name.split(' ')[0]}.</h1>
+      <span className="eyebrow"><T>Order</T> #{o.number}</span>
+      <h1 style={{ marginTop: 12 }}><T vars={{ name: o.customer_name.split(' ')[0] }}>{'Thank you, {name}.'}</T></h1>
       <div className="ok">
-        Your order has been received. We will call you on {o.phone} to confirm, and we have emailed a copy to {o.email}.
+        <T vars={{ phone: o.phone ?? '', email: o.email ?? '' }}>{'Your order has been received. We will call you on {phone} to confirm, and we have emailed a copy to {email}.'}</T>
       </div>
       <div className="lines">
         {list.map((i) => (
@@ -34,17 +35,17 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             <span>{money(i.qty * i.price_cents)}</span>
           </div>
         ))}
-        <div className="sumrow"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-        <div className="sumrow"><span>{o.delivery_method === 'pickup' ? 'Pickup' : 'Shipping'}</span><span>{o.shipping_cents ? money(o.shipping_cents) : 'Free'}</span></div>
-        <div className="totalrow"><span>Pay in cash</span><span>{money(o.total_cents)}</span></div>
+        <div className="sumrow"><span><T>Subtotal</T></span><span>{money(subtotal)}</span></div>
+        <div className="sumrow"><span><T>{o.delivery_method === 'pickup' ? 'Pickup' : 'Shipping'}</T></span><span>{o.shipping_cents ? money(o.shipping_cents) : <T>Free</T>}</span></div>
+        <div className="totalrow"><span><T>Pay in cash</T></span><span>{money(o.total_cents)}</span></div>
       </div>
       <p className="muted">
-        Status: <b style={{ color: 'var(--fg)' }}>{STATUS_LABELS[o.status] ?? o.status}</b> ·{' '}
+        <T>Status:</T> <b style={{ color: 'var(--fg)' }}><T>{STATUS_LABELS[o.status] ?? o.status}</T></b> ·{' '}
         {o.delivery_method === 'pickup'
-          ? 'Pickup'
-          : `Delivery to ${o.address}, ${o.city}, ${countryByCode(o.country)?.name ?? o.country}`}
+          ? <T>Pickup</T>
+          : <><T>Delivery to</T> {o.address}, {o.city}, <T>{countryByCode(o.country)?.name ?? o.country ?? ''}</T></>}
       </p>
-      <Link href="/" className="btn">Back to the collection</Link>
+      <Link href="/" className="btn"><T>Back to the collection</T></Link>
     </div>
   );
 }

@@ -5,7 +5,9 @@ create table if not exists products (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   subtitle text not null default '',
+  subtitle_sq text not null default '',      -- Albanian version (optional)
   description text not null default '',
+  description_sq text not null default '',   -- Albanian version (optional)
   category text not null default '',
   price_cents integer not null check (price_cents >= 0),
   sale_price_cents integer check (sale_price_cents is null or sale_price_cents >= 0),
